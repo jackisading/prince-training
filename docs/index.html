@@ -120,7 +120,8 @@
 <body>
 <header>
   <h1>Prince Training Video Archive</h1>
-  <p>26 videos and captions from Tyler in Day Training — Prince.</p>
+  <p>Training videos and captions from Tyler in Day Training — Prince.</p>
+  <p id="availability" hidden></p>
   <nav class="tabs" aria-label="Video catalog">
     <a href="#general">General training</a>
     <a href="#prince">Prince’s sessions</a>
@@ -253,14 +254,14 @@
       </article>
       <article id="using-the-environment-in-training">
         <h4>Utilizing the environment in your training</h4>
-        <details class="player" data-youtube="" data-title="Utilizing the environment in your training">
+        <details class="player" data-youtube="zpzpBxcVyXE" data-title="Utilizing the environment in your training">
           <summary>Open video player</summary>
           <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
         </details>
       </article>
       <article id="consistency-in-dog-training">
         <h4>Consistency in your dog’s training</h4>
-        <details class="player" data-youtube="" data-title="Consistency in your dog’s training">
+        <details class="player" data-youtube="GK_ST59Ohc8" data-title="Consistency in your dog’s training">
           <summary>Open video player</summary>
           <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
         </details>
@@ -274,14 +275,14 @@
           <summary>Read caption</summary>
           <p>Leash pressure. Teaching your dog what the end of the leash means.</p>
         </details>
-        <details class="player" data-youtube="" data-title="Leash pressure.">
+        <details class="player" data-youtube="55hakTic4SM" data-title="Leash pressure.">
           <summary>Open video player</summary>
           <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
         </details>
       </article>
       <article id="leash-handling-for-humans">
         <h4>Leash handling skills for the human.</h4>
-        <details class="player" data-youtube="" data-title="Leash handling skills for the human.">
+        <details class="player" data-youtube="QaLw6b5dvbk" data-title="Leash handling skills for the human.">
           <summary>Open video player</summary>
           <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
         </details>
@@ -290,7 +291,7 @@
         <h4>Leash walking exercise</h4>
       <article id="leash-walking-exercise-part-1">
         <h5>Leash walking exercise part 1</h5>
-        <details class="player" data-youtube="" data-title="Leash walking exercise part 1">
+        <details class="player" data-youtube="aGd9vnUkOsU" data-title="Leash walking exercise part 1">
           <summary>Open video player</summary>
           <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
         </details>
@@ -575,7 +576,24 @@
       });
     }
   }
-  for (const details of document.querySelectorAll('.player')) {
+  const players = document.querySelectorAll('.player');
+  const available = Array.from(players).filter(player => player.dataset.youtube);
+  if (available.length < players.length) {
+    const status = document.getElementById('availability');
+    status.textContent = available.length + ' of ' + players.length + ' videos available. Look for ▶ in the chapter list.';
+    status.hidden = false;
+    for (const link of chapterLinks) {
+      const article = document.getElementById(link.hash.slice(1));
+      if (article?.querySelector('.player')?.dataset.youtube) {
+        const icon = document.createElement('span');
+        icon.textContent = '▶ ';
+        icon.setAttribute('aria-hidden', 'true');
+        link.setAttribute('aria-label', link.textContent + ' (video available)');
+        link.prepend(icon);
+      }
+    }
+  }
+  for (const details of players) {
     const { youtube: id, title } = details.dataset;
     if (!id) {
       const message = document.createElement('p');
