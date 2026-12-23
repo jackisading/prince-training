@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Prince Training Video Archive</title>
+  <style>
+    :root { color-scheme: light dark; }
+    [hidden] { display: none !important; }
+    body {
+      max-width: 70rem;
+      margin: 0 auto;
+      padding: 1.75rem 1rem 3rem;
+      font-family: system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    h1, h2, h3, h4, h5 { line-height: 1.25; }
+    h1 { margin: 0; font-size: 2rem; }
+    header p { margin: .4rem 0 1rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      border-bottom: 1px solid GrayText;
+    }
+    .tabs a {
+      color: inherit;
+      padding: .5rem .75rem;
+      border-bottom: 3px solid transparent;
+    }
+    .tabs a[aria-current="page"] {
+      border-bottom-color: currentColor;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .view {
+      display: grid;
+      grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .sidebar { min-width: 0; }
+    .chapter-list {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+      padding-inline-end: 1rem;
+      border-inline-end: 1px solid GrayText;
+    }
+    .chapter-list > summary { font-weight: 650; }
+    .chapter-list nav p { font-size: .94rem; font-weight: 650; margin: .8rem 0 .15rem; }
+    .chapter-list ul { list-style: none; padding: 0; margin: 0; }
+    .chapter-list a {
+      color: inherit;
+      display: block;
+      font-size: .88rem;
+      padding: .15rem .25rem;
+    }
+    .chapter-list a[aria-current="location"] {
+      background: ButtonFace;
+      font-weight: 650;
+    }
+    .view h2 { margin: 0 0 .25rem; }
+    .date { margin: 0 0 .75rem; }
+    .bulk { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .bulk button {
+      font: inherit;
+      font-size: .86rem;
+      padding: .28rem .55rem;
+      cursor: pointer;
+    }
+    .topic { margin-top: 1.5rem; }
+    .topic > h3 { margin: 0 0 .25rem; }
+    .series {
+      margin: .75rem 0;
+      padding-inline-start: 1rem;
+      border-inline-start: 1px solid GrayText;
+    }
+    .series > h4 { margin: .8rem 0 0; }
+    article {
+      scroll-margin-top: .75rem;
+      padding: .75rem 0;
+      border-bottom: 1px solid GrayText;
+    }
+    article > h4, article > h5 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 .3rem;
+    }
+    article p { margin: .4rem 0; }
+    .notes p, .notes ul { margin: .6rem 0; }
+    .notes li + li { margin-top: .35rem; }
+    summary { cursor: pointer; width: fit-content; }
+    .notes + .player { margin-top: .25rem; }
+    .player iframe {
+      border: 0;
+      aspect-ratio: 16 / 9;
+      display: block;
+      width: 100%;
+      max-width: 42rem;
+
+      background: black;
+      margin-top: .5rem;
+    }
+    .player p { overflow-wrap: anywhere; }
+    @media (max-width: 44rem) {
+      .view { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .chapter-list {
+        position: static;
+        max-height: 15rem;
+        border-inline-end: 0;
+        border-bottom: 1px solid GrayText;
+        padding: 0 0 .5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Prince Training Video Archive</h1>
+  <p>26 videos and captions from Tyler in Day Training — Prince.</p>
+  <nav class="tabs" aria-label="Video catalog">
+    <a href="#general">General training</a>
+    <a href="#prince">Prince’s sessions</a>
+  </nav>
+</header>
+<main>
+  <section class="view" id="general" aria-labelledby="general-title">
+    <aside class="sidebar">
+      <details class="chapter-list" open>
+        <summary>Chapters</summary>
+        <nav aria-label="General training chapters">
+          <p>Training foundations</p>
+          <ul>
+            <li><a href="#counter-conditioning-and-desensitization">Counter conditioning &amp; desensitization.</a></li>
+            <li><a href="#four-behaviour-markers">Four behaviour markers.</a></li>
+            <li><a href="#charging-the-reward-marker">Charging the reward marker.</a></li>
+            <li><a href="#reinforcement-luring-bribery-and-management">Reinforcement, luring, bribery and management</a></li>
+            <li><a href="#using-the-environment-in-training">Utilizing the environment in your training</a></li>
+            <li><a href="#consistency-in-dog-training">Consistency in your dog’s training</a></li>
+          </ul>
+          <p>Leash skills</p>
+          <ul>
+            <li><a href="#leash-pressure">Leash pressure.</a></li>
+            <li><a href="#leash-handling-for-humans">Leash handling skills for the human.</a></li>
+            <li><a href="#leash-walking-exercise-part-1">Leash walking exercise part 1</a></li>
+            <li><a href="#leash-walking-exercise-part-2">Leash walking exercise part 2</a></li>
+            <li><a href="#long-line-direction-changes-and-recall">Long-line direction changes and recall</a></li>
+          </ul>
+          <p>Motivation, engagement and play</p>
+          <ul>
+            <li><a href="#building-engagement-with-food">How to start building engagement utilizing food.</a></li>
+            <li><a href="#food-motivation">Food motivation.</a></li>
+            <li><a href="#play-motivation-with-toys">Play motivation using toys.</a></li>
+            <li><a href="#engagement-game-and-food-drive">Engagement building game.</a></li>
+            <li><a href="#teaching-drop-with-the-freeze-method">Teaching your dog to drop or out their toys using the Freeze Method.</a></li>
+          </ul>
+          <p>Socialization and reactivity</p>
+          <ul>
+            <li><a href="#socializing-your-dog">How to properly socialize your dog.</a></li>
+            <li><a href="#creating-a-neutral-dog">Creating a neutral dog.</a></li>
+            <li><a href="#reactive-dog-management-part-1">Reactive dog management part 1</a></li>
+            <li><a href="#reactive-dog-management-part-2">Reactive dog management part 2.</a></li>
+            <li><a href="#reactive-dog-management-part-3">Reactive dog management part 3</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <div class="catalog">
+      <h2 id="general-title">General training</h2>
+      <p class="date">November 26, 2026</p>
+      <div class="bulk" role="group" aria-label="Player and caption controls" hidden>
+        <button type="button" data-details="player" data-open="true">Expand all videos</button>
+        <button type="button" data-details="player" data-open="false">Collapse all videos</button>
+        <button type="button" data-details="notes" data-open="true">Expand all captions</button>
+        <button type="button" data-details="notes" data-open="false">Collapse all captions</button>
+      </div>
+    <section class="topic">
+      <h3>Training foundations</h3>
+      <article id="counter-conditioning-and-desensitization">
+        <h4>Counter conditioning &amp; desensitization.</h4>
+        <details class="notes">
+          <summary>Read full caption</summary>
+          <p>Counterconditioning and Desensitization are two highly effective behaviour modification techniques that are often and best used together. Counterconditioning is a technique that changes your dogs negative emotional response (negative association) to a stimulus (e.g. a dog) into a positive emotional response (positive association) to that stimulus by pairing the trigger with a reward without prompting a behaviour (e.g. without giving your dog a command or calling their name.) It can be used to change your dogs general emotional response to a trigger even with highly aroused, excited and frustrated dogs and is not limited to fear and anxiety.</p>
+          <p>Desensitization is a technique in which your dog is gradually, repeatedly and systematically exposed to a trigger with very low intensity (e.g. the distance to a trigger, volume of a sound that is a trigger, or the speed of a moving object your dog is triggered by) until the there is no emotional response to the trigger, even when the trigger is presented at maximum intensity.</p>
+          <p>Ways to control the intensity of a trigger:</p>
+          <ul>
+            <li>Manage distance gradually by starting far away from a trigger and decreasing the distance slowly over time.</li>
+            <li>If the trigger is a noise, gradually adjust volume from low to high.</li>
+            <li>If the trigger is a moving object, adjust the speed of the object starting from slow gradually increasing to fast.</li>
+            <li>If the trigger is comprised of all of the above, break the trigger down into components (e.g. sound, motion, sight and smell.)</li>
+          </ul>
+          <p>Common mistakes:</p>
+          <ul>
+            <li>Timing. Trigger always predicts reward, not the other way around. Reaching into your pocket or training pouch or giving your dog the reward prior to your dog seeing or hearing the trigger can cause anxiety and that the reward predicts the trigger or scary thing instead. You have roughly 1-3 seconds to deliver the reward after your dog sees the trigger in order for your dog to make a connection.</li>
+            <li>Working over threshold and flooding.</li>
+            <li>Misinterpreting calm. Your dog taking treats doesn&#39;t mean they&#39;re not stressed. You may notice frantic and anxious eating. Do not move closer until your dog is calm. This takes time, consistency and patience and may take multiple sessions and a number of days, weeks or months depending on the intensity of the dogs emotional response to a trigger.</li>
+            <li>Rushing the process will cause setbacks and be detrimental to your dogs training. This is a process that cannot be rushed.</li>
+            <li>Inconsistency. Only rewarding some instances of the stimulus prevents a new association from forming. If you are inconsistent with your dog, you can&#39;t expect your dog to be consistent.</li>
+          </ul>
+          <p>Tips for success.</p>
+          <ul>
+            <li>Be patient, consistent and persistent. Dog training in general is a process, there are no quick fixes in dog training. Enjoy the time spent with your dog, don&#39;t do counterconditioning for hours at a time, 5-15mins maximum every session and take frequent breaks during the counterconditioning process (e.g. 5-15mins of counterconditioning with a sniff break every 1-3mins for a minute or so and add tons of distance for your dog during the break) and try to do this daily. Once a day is fine, once a week isn&#39;t great. You&#39;re welcome to do it more than once a day but remember your dogs elevated stress levels can linger for up to 48 hours after a stressful experience and can accumulate, so this is very dependent on the progress you&#39;ve made with them.</li>
+            <li>If you&#39;re not seeing any progress at all after a lengthy period of time (e.g. months,) something is not being applied correctly, steps are being missed or you&#39;re rushing</li>
+          </ul>
+        </details>
+        <details class="player" data-youtube="" data-title="Counter conditioning &amp; desensitization.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <section class="series">
+        <h4>Behaviour markers</h4>
+      <article id="four-behaviour-markers">
+        <h5>Four behaviour markers.</h5>
+        <details class="notes">
+          <summary>Read full caption</summary>
+          <p>In this video we will be discussing the four behaviour markers, how they play a role in shaping your dogs behaviour by providing clear communication to let them know if they got something right, they’re on the right track or they got something wrong and they need to try again.</p>
+          <p>Key learning points:</p>
+          <p>The reward marker (clicker or “yes”) means “You got it right, come get your reward.”</p>
+          <p>The continuation marker is your way of saying to your dog, “You’re on the right track, keep doing what you’re doing, your reward is coming.”</p>
+          <p>The no reward marker lets your dog know “Try again, that wasn’t it, but try again.” with no negative vibes or associations.</p>
+          <p>The punishment marker is used sparingly for serious no-nos, indicating to your dog that a correction is imminent.</p>
+          <p>The main purpose of these markers is to make training a clear, fair, and consistent experience for your dog. By using these markers, you’re essentially constructing a language between you and your dog. Whether you’re working on your dog’s obedience or navigating more difficult and complex behaviours or behavioural problems, these markers play a key role in communicating with your dog.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Four behaviour markers.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="charging-the-reward-marker">
+        <h5>Charging the reward marker.</h5>
+        <details class="notes">
+          <summary>Read full caption</summary>
+          <p>Charging the reward marker is one of the easiest things you can achieve in dog training by creating a positive association between the sound of your marker &quot;Yes&quot; or a clicker &quot;Click&quot; and rewards. This technique involves saying &quot;Yes&quot; or clicking the clicker and immediately rewarding your dog. This reinforces your dog’s good behaviour with a clear indicator that something great like food or toy is coming.</p>
+          <p>Key points:</p>
+          <p>Charging the clicker is about creating a positive association, telling your dog that they&#39;ve got something right and that they&#39;re about to get a reward. Consistency and repetition is key. Repetition of &quot;Yes&quot; or &quot;Click&quot; followed by food teaches your dog to anticipate the reward. This process taps into classical conditioning, where the &quot;Yes&quot; or &quot;Click&quot; becomes a conditioned stimulus, creating a conditioned response (anticipation of reward) from your dog. It&#39;s very important to start this training in as distraction free of an environment as possible, like inside your home or in your yard. This is to ensure your dog makes the connection between the sound and receiving reward.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Charging the reward marker.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      </section>
+      <article id="reinforcement-luring-bribery-and-management">
+        <h4>Reinforcement, luring, bribery and management</h4>
+        <details class="player" data-youtube="" data-title="Reinforcement, luring, bribery and management">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="using-the-environment-in-training">
+        <h4>Utilizing the environment in your training</h4>
+        <details class="player" data-youtube="" data-title="Utilizing the environment in your training">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="consistency-in-dog-training">
+        <h4>Consistency in your dog’s training</h4>
+        <details class="player" data-youtube="" data-title="Consistency in your dog’s training">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+    </section>
+    <section class="topic">
+      <h3>Leash skills</h3>
+      <article id="leash-pressure">
+        <h4>Leash pressure.</h4>
+        <details class="notes">
+          <summary>Read caption</summary>
+          <p>Leash pressure. Teaching your dog what the end of the leash means.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Leash pressure.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="leash-handling-for-humans">
+        <h4>Leash handling skills for the human.</h4>
+        <details class="player" data-youtube="" data-title="Leash handling skills for the human.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <section class="series">
+        <h4>Leash walking exercise</h4>
+      <article id="leash-walking-exercise-part-1">
+        <h5>Leash walking exercise part 1</h5>
+        <details class="player" data-youtube="" data-title="Leash walking exercise part 1">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="leash-walking-exercise-part-2">
+        <h5>Leash walking exercise part 2</h5>
+        <details class="player" data-youtube="" data-title="Leash walking exercise part 2">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      </section>
+      <article id="long-line-direction-changes-and-recall">
+        <h4>Long-line direction changes and recall</h4>
+        <details class="notes">
+          <summary>Read full caption</summary>
+          <p>In this video we go over a long-line exercise that is highly effective for teaching your dog to walk nicely on a regular leash and helps improve their overall leash skills, engagement with you and improves recall.</p>
+          <p>The rules for this exercise are straightforward. You do the exact opposite of what your dog does. If your dog slows down, you speed up. If your dog turns left, you turn and go right. If your dog forges ahead of you, turn around and run back away from them.</p>
+          <p>Key points:</p>
+          <ul>
+            <li>You will need a long-line between 15-30ft to start. Use a harness to avoid any potential injury to your dog&#39;s neck from using a collar if they decide to run off or chase wildlife, or anything that may cause them to hit the end of the long-line with great force. You will also need a charged up reward marker and if you don&#39;t know what a reward marker is or you don&#39;t have one, you can find our video in the &quot;Foundations&quot; collection on the four behaviour markers and a video on charging your reward marker.</li>
+            <li>Use your dog&#39;s meals or any tasty treats they may like. If your dog lacks food motivation, watch our food motivation and hand feeding videos to help increase your dog&#39;s desire for food and to understand the concept of hand feeding. This exercise is great to use when hand feeding and to help increase food drive too.</li>
+            <li>Start in low distraction and sterile environments before gradually increasing the difficulty of the environment and layering in more distractions.</li>
+            <li>If your dog gets distracted by sniffing the ground or leaves your side, it&#39;s important to keep moving. The mistake people make with this is they hesitate and freeze when they notice their dog becoming distracted. Do not stop and call your dog or walk back to your dog if they&#39;re distracted. Run away from your dog while calling their name and mark with your reward marker when they catch up to you and then reward them. Praising your dog when they are running towards you or staying next to you is also beneficial and recommended.</li>
+            <li>You&#39;re allowed to call your dog in the beginning, but when they get better at the exercise you want to reduce or completely eliminate calling them altogether. They should get to the point of automatically checking in and running towards you when you change directions when they get better at it. You will find they also will just start following you everywhere when they get better at this exercise too in which case you then want to keep walking and introduce directional changes on them and mark and reward them for choosing to follow you.</li>
+            <li>Keep any type of engagement sessions short, fun and rewarding to build trust and a positive relationship with them.</li>
+            <li>Consistency, patience and persistence are crucial in developing a strong bond between you and your dog.</li>
+            <li>The end result is a dog that stays next to you everywhere you go and all you need to do is put a regular 6 foot leash on them and you will have a dog that walks beside you nicely and engaged.</li>
+          </ul>
+        </details>
+        <details class="player" data-youtube="" data-title="Long-line direction changes and recall">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+    </section>
+    <section class="topic">
+      <h3>Motivation, engagement and play</h3>
+      <article id="building-engagement-with-food">
+        <h4>How to start building engagement utilizing food.</h4>
+        <details class="notes">
+          <summary>Read full caption</summary>
+          <p>Building engagement with your dog utilizing food is a crucial fundamental step in your dog&#39;s training. By hand-feeding your dog their meals and making their mealtime a fun and rewarding bonding experience, you can greatly enhance your relationship and it helps increase your dog&#39;s desire to be with you. Starting with very simple engagement exercises in low distraction and sterile environments and then gradually progressing to more difficult and challenging environments will help strengthen your bond and relationship with them.</p>
+          <p>Key points:</p>
+          <ul>
+            <li>Utilizing food to build engagement is a a fundamental step in your dog&#39;s training.</li>
+            <li>Hand-feeding your dog every meal outside of the home will help create positive associations and enhance your engagement and relationship with them.</li>
+            <li>If your dog refuses to take food outside, don&#39;t stress about it. Put the food away and try again a couple of hours later. Don&#39;t give up and don&#39;t put the food in a bowl or feed them inside the home. Portion out your dog&#39;s daily meal and every time you go outside with them, take some with you.</li>
+            <li>If feeding raw, you can use a silicone treat pouch and nitrile food grade gloves.</li>
+            <li>Make sure your dog is on a leash so that they&#39;re not able to just walk away from you and find their own entertainment if they get bored. This is a process and in the beginning your dog may not engage with you right away but it&#39;s important that you have the ability to keep them with you.</li>
+            <li>Start hand-feeding and engagement work in low distraction and sterile environments before gradually increasing the difficulty of the environment and layering in more distractions.</li>
+            <li>Keep your engagement sessions short, fun and rewarding to build trust and a positive relationship with them.</li>
+            <li>Consistency, patience and persistence are crucial in developing engagement and a strong bond between you and your dog.</li>
+          </ul>
+          <p>By utilizing food as a tool in your dog&#39;s training, it can significantly improve your communication with your dog and it helps create a fun and rewarding training experience for both of you. Investing the time and effort into this step can help lay the foundation for a strong bond and fulfilling relationship which opens up opportunities for shared adventures and enriching experiences.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="How to start building engagement utilizing food.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="food-motivation">
+        <h4>Food motivation.</h4>
+        <details class="player" data-youtube="" data-title="Food motivation.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="play-motivation-with-toys">
+        <h4>Play motivation using toys.</h4>
+        <details class="player" data-youtube="" data-title="Play motivation using toys.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="engagement-game-and-food-drive">
+        <h4>Engagement building game.</h4>
+        <details class="notes">
+          <summary>Read caption</summary>
+          <p>Engagement building game. Great for building engagement and increasing food drive.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Engagement building game.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="teaching-drop-with-the-freeze-method">
+        <h4>Teaching your dog to drop or out their toys using the Freeze Method.</h4>
+        <details class="player" data-youtube="" data-title="Teaching your dog to drop or out their toys using the Freeze Method.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+    </section>
+    <section class="topic">
+      <h3>Socialization and reactivity</h3>
+      <article id="socializing-your-dog">
+        <h4>How to properly socialize your dog.</h4>
+        <details class="player" data-youtube="" data-title="How to properly socialize your dog.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="creating-a-neutral-dog">
+        <h4>Creating a neutral dog.</h4>
+        <details class="player" data-youtube="" data-title="Creating a neutral dog.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <section class="series">
+        <h4>Reactive dog management</h4>
+      <article id="reactive-dog-management-part-1">
+        <h5>Reactive dog management part 1</h5>
+        <details class="player" data-youtube="" data-title="Reactive dog management part 1">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="reactive-dog-management-part-2">
+        <h5>Reactive dog management part 2.</h5>
+        <details class="player" data-youtube="" data-title="Reactive dog management part 2.">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="reactive-dog-management-part-3">
+        <h5>Reactive dog management part 3</h5>
+        <details class="player" data-youtube="" data-title="Reactive dog management part 3">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      </section>
+    </section>
+    </div>
+  </section>
+  <section class="view" id="prince" aria-labelledby="prince-title">
+    <aside class="sidebar">
+      <details class="chapter-list" open>
+        <summary>Chapters</summary>
+        <nav aria-label="Prince’s sessions chapters">
+          <p>Day 1</p>
+          <ul>
+            <li><a href="#prince-day-1-counter-conditioning-and-desensitization">Prince, Day 1 · Counter conditioning &amp; desensitization</a></li>
+            <li><a href="#prince-day-1-leash-walking-first-step">Prince, Day 1 · First step of the leash walking exercise</a></li>
+          </ul>
+          <p>Day 2</p>
+          <ul>
+            <li><a href="#prince-day-2-long-line-direction-changes">Prince, Day 2 · Long-line directional change game</a></li>
+            <li><a href="#prince-day-2-longer-walk-and-trigger-management">Prince, Day 2 · Longer walk and trigger management</a></li>
+          </ul>
+          <p>Day 3</p>
+          <ul>
+            <li><a href="#prince-day-3-working-with-other-dogs">Prince, Day 3 · Working with other dogs</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <div class="catalog">
+      <h2 id="prince-title">Prince’s sessions</h2>
+      <p class="date">November 29, 2026</p>
+      <div class="bulk" role="group" aria-label="Player and caption controls" hidden>
+        <button type="button" data-details="player" data-open="true">Expand all videos</button>
+        <button type="button" data-details="player" data-open="false">Collapse all videos</button>
+        <button type="button" data-details="notes" data-open="true">Expand all captions</button>
+        <button type="button" data-details="notes" data-open="false">Collapse all captions</button>
+      </div>
+    <section class="topic">
+      <h3>Day 1</h3>
+      <article id="prince-day-1-counter-conditioning-and-desensitization">
+        <h4>Prince, Day 1 · Counter conditioning &amp; desensitization</h4>
+        <details class="notes">
+          <summary>Read caption</summary>
+          <p>Day 1. Counter conditioning &amp; desensitization.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Prince, Day 1 · Counter conditioning &amp; desensitization">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="prince-day-1-leash-walking-first-step">
+        <h4>Prince, Day 1 · First step of the leash walking exercise</h4>
+        <details class="notes">
+          <summary>Read caption</summary>
+          <p>Day 1. First step of the leash walking exercise.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Prince, Day 1 · First step of the leash walking exercise">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+    </section>
+    <section class="topic">
+      <h3>Day 2</h3>
+      <article id="prince-day-2-long-line-direction-changes">
+        <h4>Prince, Day 2 · Long-line directional change game</h4>
+        <details class="notes">
+          <summary>Read caption</summary>
+          <p>Day 2. Longline directional change engagement game.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Prince, Day 2 · Long-line directional change game">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+      <article id="prince-day-2-longer-walk-and-trigger-management">
+        <h4>Prince, Day 2 · Longer walk and trigger management</h4>
+        <details class="notes">
+          <summary>Read caption</summary>
+          <p>Day 2. Going on a longer walk with more frequent rewards and using management on the walk to prevent pulling and to help prevent reactions towards triggers.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Prince, Day 2 · Longer walk and trigger management">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+    </section>
+    <section class="topic">
+      <h3>Day 3</h3>
+      <article id="prince-day-3-working-with-other-dogs">
+        <h4>Prince, Day 3 · Working with other dogs</h4>
+        <details class="notes">
+          <summary>Read caption</summary>
+          <p>Day 3. Prince working with our dogs. Counter conditioning, management and structured sniff breaks.</p>
+        </details>
+        <details class="player" data-youtube="" data-title="Prince, Day 3 · Working with other dogs">
+          <summary>Open video player</summary>
+          <p><a target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+        </details>
+      </article>
+    </section>
+    </div>
+  </section>
+</main>
+<script>
+  const tabLinks = document.querySelectorAll('.tabs a');
+  const chapterLinks = document.querySelectorAll('.chapter-list a');
+  const views = document.querySelectorAll('.view');
+
+  function selectLocation() {
+    const target = document.getElementById(location.hash.slice(1));
+    const chapter = target?.matches('article') ? target : null;
+    const selected = target?.closest('.view')?.id ?? 'general';
+
+    for (const view of views) {
+      view.hidden = view.id !== selected;
+      if (view.hidden) {
+        for (const player of view.querySelectorAll('.player')) player.open = false;
+      }
+    }
+    for (const link of tabLinks) {
+      if (link.hash === '#' + selected) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    for (const link of chapterLinks) {
+      if (chapter && link.hash === '#' + chapter.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (chapter) {
+      for (const details of chapter.querySelectorAll('details')) details.open = true;
+      chapter.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  for (const link of [...tabLinks, ...chapterLinks]) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      selectLocation();
+    });
+  }
+  for (const controls of document.querySelectorAll('.bulk')) {
+    controls.hidden = false;
+    const view = controls.closest('.view');
+    for (const button of controls.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        for (const details of view.querySelectorAll('details.' + button.dataset.details)) {
+          details.open = button.dataset.open === 'true';
+        }
+      });
+    }
+  }
+  for (const details of document.querySelectorAll('.player')) {
+    const { youtube: id, title } = details.dataset;
+    if (!id) {
+      const message = document.createElement('p');
+      message.textContent = 'Video pending upload.';
+      details.replaceWith(message);
+      continue;
+    }
+    details.querySelector('a').href = 'https://www.youtube.com/watch?v=' + id;
+    details.addEventListener('toggle', () => {
+      if (!details.open) {
+        details.querySelector('iframe')?.remove();
+        return;
+      }
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id;
+      frame.title = title;
+      frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      details.querySelector('p').before(frame);
+    });
+  }
+  window.addEventListener('popstate', selectLocation);
+  window.addEventListener('hashchange', selectLocation);
+  selectLocation();
+</script>
+</body>
+</html>
