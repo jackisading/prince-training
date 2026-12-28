@@ -117,9 +117,14 @@ dialog[open] {display:flex;flex-direction:column}
 dialog::backdrop {background:rgba(12,9,20,.36)}
 #sheetHead {touch-action:pan-x pinch-zoom;padding:9px var(--right) 0 var(--left)}
 #sheetHead::before {content:"";display:block;margin:auto;width:38px;height:5px;border-radius:5px;background:var(--muted);opacity:.42}
-#sheetHead div {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:54px}
+#sheetHead div {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:62px}
 #sheetHead h2 {grid-column:2;font-size:1.1rem}
-#done {justify-self:end;min-height:44px;min-width:44px;font-weight:600}
+#done {
+  -webkit-appearance:none;appearance:none;justify-self:end;
+  min-height:44px;min-width:44px;padding:6px 15px;border-radius:999px;
+  background:var(--tint);color:var(--purple);font-weight:600;
+}
+#done:focus-visible {outline:none;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--purple)}
 .switch {margin:2px var(--right) 0 var(--left);padding:3px;display:flex;background:var(--track);border-radius:14px}
 .switch button {min-height:44px;flex:1;font-size:.91rem;font-weight:550;color:var(--muted);padding:5px;border-radius:11px}
 .switch [aria-pressed=true] {background:var(--paper);color:var(--ink);box-shadow:0 1px 5px #0002}
@@ -162,10 +167,114 @@ dialog::backdrop {background:rgba(12,9,20,.36)}
   .metadata {column-gap:6px;font-size:.85rem}
   .metadata time:before {margin-right:6px}
 }
+#welcome {
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;touch-action:none;
+  background:radial-gradient(circle at center,var(--tint),var(--paper) 69%);
+}
+#portrait {
+  position:relative;width:min(90vw,78vh,360px);width:min(90vw,78svh,360px);
+  aspect-ratio:1;opacity:0;
+}
+#portrait img {
+  display:block;position:absolute;inset:17%;width:66%;height:66%;object-fit:cover;
+  object-position:50% 39%;border-radius:50%;border:5px solid var(--paper);
+  box-shadow:0 8px 30px #562d941c,0 2px 5px #35156312;
+}
+#pack {display:block;width:100%;height:100%;stroke:none;fill:currentColor;color:var(--purple)}
+#welcome.ready #portrait {opacity:1}
+#welcome.ready #pack {animation:lap 1.55s cubic-bezier(.32,.16,.68,.84) both}
+#welcome.leaving {animation:dissolve .36s ease both}
+@keyframes lap {to {transform:rotate(1turn)}}
+@keyframes dissolve {to {opacity:0}}
+@media (prefers-reduced-motion:no-preference) {
+  #welcome.ready #portrait {animation:appear .18s ease-out}
+  #welcome.ready .stride {animation:stride .16s ease-in-out infinite alternate}
+  #welcome.ready .return {animation-direction:alternate-reverse}
+  #welcome.leaving #portrait {transform:scale(1.045);transition:transform .36s ease-out}
+  @keyframes appear {from {opacity:0}}
+  @keyframes stride {from {transform:rotate(-22deg)} to {transform:rotate(26deg)}}
+}
+@media (prefers-reduced-motion:reduce) {
+  #welcome.ready #pack {animation:still 1s both}
+  @keyframes still {from,to {opacity:1}}
+}
 </style>
 </head>
 <body>
+<div id="welcome" hidden aria-hidden="true">
+  <div id="portrait">
+    <img alt="" width="1296" height="2004" fetchpriority="high">
+    <svg id="pack" viewBox="0 0 340 340">
+      <defs>
+        <!-- The paws land on the outside edge of the portrait. -->
+        <g id="pup">
+          <path d="M-13 0Q-22 1-25-10Q-18-4-12-6Z"/>
+          <g opacity=".65">
+            <path class="stride" style="transform-origin:-10px 4px" d="M-14 2h7l1 7 6 5q1 4-4 3l-9-6Z"/>
+            <path class="stride return" style="transform-origin:8px 4px" d="M5 2h6L9 11l-6 5q-5 1-4-3l5-6Z"/>
+          </g>
+          <path d="M-17 2Q-17-6-9-6L3-5Q7-6 9-12L17-7 13 3Q12 10 4 8L-7 6Q-16 10-17 2Z"/>
+          <path class="stride return" style="transform-origin:-12px 3px" d="M-16 1h8l-4 10-9 5q-4 0-3-4l7-5Z"/>
+          <path class="stride" style="transform-origin:9px 3px" d="M5 2h8l2 6 8 1q4 3 0 5H12Q8 13 5 2Z"/>
+          <path d="M7-9 6-19Q7-21 13-15L18-19 19-13Q22-12 22-9L28-8Q29-2 23-1L15-2Z"/>
+          <path d="m7-9 8 6" stroke="var(--paper)" stroke-width="2.2"/>
+          <circle cx="18.5" cy="-10" r="1.4" fill="var(--paper)"/>
+        </g>
+        <g id="print">
+          <ellipse cx="-4" cy="-2" rx="1.6" ry="2.1"/>
+          <ellipse cx="0" cy="-4" rx="1.6" ry="2.1"/>
+          <ellipse cx="4" cy="-2" rx="1.6" ry="2.1"/>
+          <path d="M-4 3Q0-4 4 3Q6 7 0 5Q-6 7-4 3Z"/>
+        </g>
+      </defs>
+      <use href="#pup" transform="rotate(25 170 170) translate(170 34)"/>
+      <use href="#pup" transform="translate(170 34) scale(.92)" opacity=".8"/>
+      <use href="#pup" transform="rotate(-24 170 170) translate(170 34) scale(.83)" opacity=".62"/>
+      <use href="#print" transform="rotate(-42 170 170) translate(170 31) rotate(85)" opacity=".47"/>
+      <use href="#print" transform="rotate(-52 170 170) translate(170 40) rotate(95)" opacity=".38"/>
+      <use href="#print" transform="rotate(-62 170 170) translate(170 31) rotate(85)" opacity=".29"/>
+      <use href="#print" transform="rotate(-72 170 170) translate(170 40) rotate(95)" opacity=".2"/>
+      <use href="#print" transform="rotate(-82 170 170) translate(170 31) rotate(85)" opacity=".11"/>
+    </svg>
+  </div>
+</div>
+<script>
+// Run only on the first visit in this tab. The player can load behind the intro.
+(() => {
+  const welcome = document.getElementById('welcome');
+  const photo = welcome.querySelector('img');
+  const pack = document.getElementById('pack');
+  const key = 'prince.welcome';
+  try {
+    if (sessionStorage.getItem(key)) return welcome.remove();
+  } catch {}
+  welcome.hidden = false;
+  let timeout = setTimeout(finish, 2500);
+  function finish() {
+    clearTimeout(timeout);
+    welcome.remove();
+    document.getElementById('app')?.removeAttribute('inert');
+  }
+  function start() {
+    if (!welcome.isConnected) return;
+    clearTimeout(timeout);
+    timeout = setTimeout(finish, 3000);
+    welcome.classList.add('ready');
+    try { sessionStorage.setItem(key, 'seen'); } catch {}
+  }
+  welcome.addEventListener('animationend', event => {
+    if (event.target === pack) welcome.classList.add('leaving');
+    if (event.target === welcome) finish();
+  });
+  photo.onerror = finish;
+  photo.src = 'prince.webp';
+  photo.decode().then(start, finish);
+})();
+</script>
 <div id="app">
+<script>
+if (document.getElementById('welcome')) document.getElementById('app').setAttribute('inert','');
+</script>
 <header>
   <button id="open" aria-label="Chapters" aria-haspopup="dialog" aria-controls="chapters">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" stroke-width="2.3"/></svg>
