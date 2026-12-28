@@ -168,35 +168,36 @@ dialog::backdrop {background:rgba(12,9,20,.36)}
   .metadata time:before {margin-right:6px}
 }
 #welcome {
-  position:fixed;inset:0;z-index:10;display:grid;place-items:center;touch-action:none;
-  background:radial-gradient(circle at center,var(--tint),var(--paper) 69%);
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;
+  touch-action:none;background:var(--paper);
 }
 #portrait {
-  position:relative;width:min(90vw,78vh,360px);width:min(90vw,78svh,360px);
-  aspect-ratio:1;opacity:0;
+  position:relative;width:min(79vw,77vh,336px);width:min(79vw,77svh,336px);
+  aspect-ratio:1;visibility:hidden;
 }
+#welcome.ready #portrait {visibility:visible}
 #portrait img {
-  display:block;position:absolute;inset:17%;width:66%;height:66%;object-fit:cover;
-  object-position:50% 39%;border-radius:50%;border:5px solid var(--paper);
-  box-shadow:0 8px 30px #562d941c,0 2px 5px #35156312;
+  position:absolute;inset:6%;width:88%;height:88%;
+  object-fit:cover;object-position:50% 39%;
 }
-#pack {display:block;width:100%;height:100%;stroke:none;fill:currentColor;color:var(--purple)}
-#welcome.ready #portrait {opacity:1}
-#welcome.ready #pack {animation:lap 1.55s cubic-bezier(.32,.16,.68,.84) both}
-#welcome.leaving {animation:dissolve .36s ease both}
-@keyframes lap {to {transform:rotate(1turn)}}
+#pixels {
+  position:absolute;inset:0;display:grid;place-items:center;
+  grid-template-columns:repeat(21,1fr);grid-template-rows:repeat(21,1fr);
+}
+#pixels span {width:62%;aspect-ratio:1;background:var(--purple)}
+#welcome.ready {animation:dissolve .32s ease 2s forwards}
 @keyframes dissolve {to {opacity:0}}
 @media (prefers-reduced-motion:no-preference) {
-  #welcome.ready #portrait {animation:appear .18s ease-out}
-  #welcome.ready .stride {animation:stride .16s ease-in-out infinite alternate}
-  #welcome.ready .return {animation-direction:alternate-reverse}
-  #welcome.leaving #portrait {transform:scale(1.045);transition:transform .36s ease-out}
-  @keyframes appear {from {opacity:0}}
-  @keyframes stride {from {transform:rotate(-22deg)} to {transform:rotate(26deg)}}
+  #welcome.ready #pixels span {
+    visibility:hidden;animation:light-up .1s steps(2,end) var(--delay) forwards;
+  }
+  @keyframes light-up {
+    from {visibility:visible;background:#d59aff}
+    to {visibility:visible;background:var(--purple)}
+  }
 }
 @media (prefers-reduced-motion:reduce) {
-  #welcome.ready #pack {animation:still 1s both}
-  @keyframes still {from,to {opacity:1}}
+  #welcome.ready {animation-delay:1s}
 }
 </style>
 </head>
@@ -204,50 +205,24 @@ dialog::backdrop {background:rgba(12,9,20,.36)}
 <div id="welcome" hidden aria-hidden="true">
   <div id="portrait">
     <img alt="" width="1296" height="2004" fetchpriority="high">
-    <svg id="pack" viewBox="0 0 340 340">
-      <defs>
-        <!-- The paws land on the outside edge of the portrait. -->
-        <g id="pup">
-          <path d="M-13 0Q-22 1-25-10Q-18-4-12-6Z"/>
-          <g opacity=".65">
-            <path class="stride" style="transform-origin:-10px 4px" d="M-14 2h7l1 7 6 5q1 4-4 3l-9-6Z"/>
-            <path class="stride return" style="transform-origin:8px 4px" d="M5 2h6L9 11l-6 5q-5 1-4-3l5-6Z"/>
-          </g>
-          <path d="M-17 2Q-17-6-9-6L3-5Q7-6 9-12L17-7 13 3Q12 10 4 8L-7 6Q-16 10-17 2Z"/>
-          <path class="stride return" style="transform-origin:-12px 3px" d="M-16 1h8l-4 10-9 5q-4 0-3-4l7-5Z"/>
-          <path class="stride" style="transform-origin:9px 3px" d="M5 2h8l2 6 8 1q4 3 0 5H12Q8 13 5 2Z"/>
-          <path d="M7-9 6-19Q7-21 13-15L18-19 19-13Q22-12 22-9L28-8Q29-2 23-1L15-2Z"/>
-          <path d="m7-9 8 6" stroke="var(--paper)" stroke-width="2.2"/>
-          <circle cx="18.5" cy="-10" r="1.4" fill="var(--paper)"/>
-        </g>
-        <g id="print">
-          <ellipse cx="-4" cy="-2" rx="1.6" ry="2.1"/>
-          <ellipse cx="0" cy="-4" rx="1.6" ry="2.1"/>
-          <ellipse cx="4" cy="-2" rx="1.6" ry="2.1"/>
-          <path d="M-4 3Q0-4 4 3Q6 7 0 5Q-6 7-4 3Z"/>
-        </g>
-      </defs>
-      <use href="#pup" transform="rotate(25 170 170) translate(170 34)"/>
-      <use href="#pup" transform="translate(170 34) scale(.92)" opacity=".8"/>
-      <use href="#pup" transform="rotate(-24 170 170) translate(170 34) scale(.83)" opacity=".62"/>
-      <use href="#print" transform="rotate(-42 170 170) translate(170 31) rotate(85)" opacity=".47"/>
-      <use href="#print" transform="rotate(-52 170 170) translate(170 40) rotate(95)" opacity=".38"/>
-      <use href="#print" transform="rotate(-62 170 170) translate(170 31) rotate(85)" opacity=".29"/>
-      <use href="#print" transform="rotate(-72 170 170) translate(170 40) rotate(95)" opacity=".2"/>
-      <use href="#print" transform="rotate(-82 170 170) translate(170 31) rotate(85)" opacity=".11"/>
-    </svg>
+    <div id="pixels"></div>
   </div>
 </div>
 <script>
-// Run only on the first visit in this tab. The player can load behind the intro.
+// Each document load plays the intro. Chapter links only change the hash.
 (() => {
   const welcome = document.getElementById('welcome');
   const photo = welcome.querySelector('img');
-  const pack = document.getElementById('pack');
-  const key = 'prince.welcome';
-  try {
-    if (sessionStorage.getItem(key)) return welcome.remove();
-  } catch {}
+  const pixels = document.getElementById('pixels');
+  // Start at the top left and visit each corner exactly once.
+  for (let i = 0; i < 80; i++) {
+    const step = i % 20;
+    const [x,y] = [[1+step,1],[21,1+step],[21-step,21],[1,21-step]][Math.floor(i/20)];
+    const dot = document.createElement('span');
+    dot.style.gridArea = y + ' / ' + x;
+    dot.style.setProperty('--delay', (i * 20) + 'ms');
+    pixels.append(dot);
+  }
   welcome.hidden = false;
   let timeout = setTimeout(finish, 2500);
   function finish() {
@@ -260,10 +235,8 @@ dialog::backdrop {background:rgba(12,9,20,.36)}
     clearTimeout(timeout);
     timeout = setTimeout(finish, 3000);
     welcome.classList.add('ready');
-    try { sessionStorage.setItem(key, 'seen'); } catch {}
   }
   welcome.addEventListener('animationend', event => {
-    if (event.target === pack) welcome.classList.add('leaving');
     if (event.target === welcome) finish();
   });
   photo.onerror = finish;
